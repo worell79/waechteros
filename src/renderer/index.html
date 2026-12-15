@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'">
+  <title>WächterOS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Arbeitsfläche -->
+  <main id="desktop" aria-label="Arbeitsfläche">
+    <section id="desktop-icons" aria-label="Module"></section>
+
+    <aside id="desktop-side" aria-label="Übersicht">
+      <div id="clock-widget" class="side-box">
+        <div id="clock-time">--:--</div>
+        <div id="clock-date">–</div>
+        <div id="clock-user">WächterOS</div>
+      </div>
+      <div id="hints-box" class="side-box">
+        <h2>Hinweise</h2>
+        <div id="hints-list">Wird geladen …</div>
+      </div>
+    </aside>
+
+    <div id="windows" aria-label="Geöffnete Fenster"></div>
+  </main>
+
+  <!-- Startmenü -->
+  <nav id="start-menu" hidden aria-label="Startmenü">
+    <div id="start-menu-banner">WächterOS</div>
+    <div id="start-menu-main">
+      <label class="start-search-label" for="start-search">Suche</label>
+      <input id="start-search" type="search" placeholder="Modul oder Eintrag suchen …" autocomplete="off">
+      <div id="start-menu-list"></div>
+      <div id="start-menu-foot">
+        <button type="button" id="start-settings">Einstellungen</button>
+        <button type="button" id="start-fullscreen">Vollbild umschalten</button>
+        <p class="start-note">Beenden: Fenster der App schließen (× oben rechts am Programmfenster).</p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Taskleiste -->
+  <footer id="taskbar" aria-label="Taskleiste">
+    <button type="button" id="start-button" aria-haspopup="true" aria-expanded="false">Start</button>
+    <div id="taskbar-windows" aria-label="Offene Fenster"></div>
+    <button type="button" id="fullscreen-button" title="Vollbild umschalten">Vollbild</button>
+    <div id="taskbar-clock" title="Uhrzeit und Datum">--:--</div>
+  </footer>
+
+  <!-- Nur für den Druck sichtbar -->
+  <div id="print-area" aria-hidden="true"></div>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
